@@ -1,0 +1,7 @@
+saas-extension/config/config.json
+saas-extension/manifest.json
+saas-extension/tools/*.js
+saas-extension/assets/toggle-btn.png
+saas-extension/saas.js
+docs/workflows/
+.DS_Store

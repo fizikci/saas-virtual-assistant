@@ -1,0 +1,12 @@
+{
+  "saas_name": "YourSaaS",
+  "assistant_subtitle": "Your Virtual Assistant",
+  "welcome_prompt": "Please introduce yourself briefly and ask how you can help.",
+
+  "llm": {
+    "enabled": true,
+    "baseUrl": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-5",
+    "apiKey": "YOUR_OPENAI_API_KEY"
+  }
+}

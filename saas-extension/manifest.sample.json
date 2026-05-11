@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "YourSaaS Virtual Assistant",
+  "description": "Virtual Assistant for YourSaaS",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.your-saas.com/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.your-saas.com/*"
+      ],
+      "js": [
+        "marked.min.js",
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "config/config.json",
+        "assets/toggle-btn.png"
+      ],
+      "matches": [
+        "https://*.your-saas.com/*"
+      ]
+    }
+  ]
+}

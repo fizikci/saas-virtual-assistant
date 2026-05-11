@@ -1,0 +1,61 @@
+// tool.js.sample — rename this file as <your-tool-name>.js and customize it.
+// You can add another tool for each workflow of your SaaS. Just keep the same structure.
+// It is a good idea to start with get-user-context.js tool and return user profile info from its executeWorkflow function
+//
+// A tool file exports two things:
+//   toolDefinition  — describes the tool to the LLM
+//   executeWorkflow — implements the tool logic
+
+// ─── Tool Definition ──────────────────────────────────────────────────────────
+// This object is passed directly to the LLM as a callable tool.
+
+export const toolDefinition = {
+  // Must match the key used in the `workflows` map in saas.js.
+  name: "your_tool_name",
+
+  // method must be "WORKFLOW" for tools implemented in this file.
+  method: "WORKFLOW",
+
+  // Plain-language description the LLM uses to decide when to call this tool.
+  description: "Describe what this tool does in one or two sentences.",
+
+  // argsSchema defines the parameters the LLM may pass to executeWorkflow.
+  // Each key maps to a type string or a JSON Schema object.
+  argsSchema: {
+    param1: "string",
+    param2: "number",
+    param3: { type: "string", description: "Optional: describe the parameter." },
+  },
+};
+
+// ─── Workflow Implementation ──────────────────────────────────────────────────
+// args        — object matching argsSchema, provided by the LLM
+// pageOrigin  — the origin of the SaaS page (e.g. "https://app.your-saas.com")
+// onProgress  — optional callback: onProgress("Human-readable status message")
+
+export async function executeWorkflow(args, pageOrigin, onProgress = () => {}) {
+  onProgress("Starting your_tool_name…");
+
+  // Make API calls using credentials: "include" so the active browser
+  // session is reused — no separate auth tokens needed.
+  const response = await fetch(`${pageOrigin}/your/api/endpoint`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ param1: args.param1 }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  onProgress("Done.");
+
+  // Return a plain object — it will be JSON-serialised and sent back to the LLM.
+  return {
+    success: true,
+    result: data,
+  };
+}
