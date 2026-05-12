@@ -652,11 +652,18 @@ function getMarkup(toggleImgUrl, assistantName = "AI", assistantSubtitle = "Virt
     flex-shrink: 0;
   }
 
+  #prompt-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+  }
+
   #prompt {
     flex: 1;
     border: 1.5px solid #e0e3e8;
     border-radius: 22px;
-    padding: 8px 14px;
+    padding: 8px 40px 8px 14px;
     resize: none;
     min-height: 38px;
     max-height: 100px;
@@ -666,6 +673,7 @@ function getMarkup(toggleImgUrl, assistantName = "AI", assistantSubtitle = "Virt
     line-height: 1.45;
     color: #1a202c;
     transition: border-color 0.15s, background 0.15s;
+    width: 100%;
   }
 
   #prompt:focus {
@@ -696,8 +704,11 @@ function getMarkup(toggleImgUrl, assistantName = "AI", assistantSubtitle = "Virt
   }
 
   #mic {
-    width: 38px;
-    height: 38px;
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    width: 30px;
+    height: 30px;
     flex-shrink: 0;
     border: 0;
     border-radius: 50%;
@@ -753,10 +764,12 @@ function getMarkup(toggleImgUrl, assistantName = "AI", assistantSubtitle = "Virt
   <div id="messages"></div>
 
   <div id="composer">
-    <textarea id="prompt" rows="1" placeholder="Type your message..."></textarea>
-    <button id="mic" type="button" aria-label="Voice input">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
-    </button>
+    <div id="prompt-wrap">
+      <textarea id="prompt" rows="1" placeholder="Type your message..."></textarea>
+      <button id="mic" type="button" aria-label="Voice input">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+      </button>
+    </div>
     <button id="send" type="button" aria-label="Send">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
     </button>
